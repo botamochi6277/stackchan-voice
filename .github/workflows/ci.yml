@@ -1,8 +1,7 @@
 # Two jobs:
 #  - test:  build and run the host-side tests (the wave generators and the voices do not need hardware)
-#  - build: build the demo (examples/SineWave) with pioarduino (Arduino-ESP32 3.x / ESP-IDF 5.x)
-#           pioarduino: https://github.com/pioarduino/platform-espressif32
-#           The environments are defined in platformio.ini.
+#  - build: build the demo (examples/SineWave) with the stock espressif32 platform
+#           (Arduino-ESP32 3.x / ESP-IDF 5.x). The environments are defined in platformio.ini.
 name: CI
 
 on: [push, pull_request]
@@ -35,9 +34,9 @@ jobs:
           path: |
             ~/.cache/pip
             ~/.platformio
-          key: ${{ runner.os }}-pioarduino-${{ hashFiles('platformio.ini') }}
+          key: ${{ runner.os }}-pio-${{ hashFiles('platformio.ini') }}
           restore-keys: |
-            ${{ runner.os }}-pioarduino-
+            ${{ runner.os }}-pio-
       - name: Set up Python
         uses: actions/setup-python@v6
         with:
@@ -46,5 +45,5 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install --upgrade platformio
-      - name: Build the demo with pioarduino
+      - name: Build the demo with the stock espressif32 platform
         run: pio run -e ${{ matrix.env }}
