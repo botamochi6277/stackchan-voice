@@ -15,11 +15,11 @@ target voice: R2D2 voice, LOVOT voice, etc.
 
 You can install this library with PlatformIO.
 
-Add this repository to the `platformio.ini` of your project. The `espressif32` platform 8.x (Arduino-ESP32 3.x / ESP-IDF 5.x) is used:
+Add this repository to the `platformio.ini` of your project. The `espressif32` platform 8.x (Arduino-ESP32 3.x / ESP-IDF 5.x) is used. Pin it to 8.x: a platform without a version resolves to the latest one, and 9.x (Arduino-ESP32 4.x) does not build M5Unified for the classic ESP32 (Core2) yet.
 
 ```ini
 [env:m5stack-cores3]
-platform = espressif32
+platform = espressif32@^8.0.0
 board = m5stack-cores3
 framework = arduino
 lib_deps =
