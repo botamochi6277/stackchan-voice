@@ -13,13 +13,13 @@ target voice: R2D2 voice, LOVOT voice, etc.
 
 ## Installment
 
-You can install this library with pioarduino.
+You can install this library with PlatformIO.
 
-Add this repository and the [pioarduino](https://github.com/pioarduino/platform-espressif32) platform (Arduino-ESP32 3.x / ESP-IDF 5.x) to the `platformio.ini` of your project:
+Add this repository to the `platformio.ini` of your project. The `espressif32` platform 8.x (Arduino-ESP32 3.x / ESP-IDF 5.x) is used:
 
 ```ini
 [env:m5stack-cores3]
-platform = https://github.com/pioarduino/platform-espressif32/releases/download/stable/platform-espressif32.zip
+platform = espressif32
 board = m5stack-cores3
 framework = arduino
 lib_deps =
@@ -28,7 +28,7 @@ lib_deps =
 ```
 
 - The only dependency is [M5Unified](https://github.com/m5stack/M5Unified). The speaker is played with `M5.Speaker`.
-- The demo is built for `m5stack-cores3` and `m5stack-core2`. The stock `espressif32` platform is not tested.
+- The demo is built for `m5stack-cores3` and `m5stack-core2` with the stock `espressif32` platform. The [pioarduino](https://github.com/pioarduino/platform-espressif32) platform is not tested.
 - Include `<StackChanVoice.h>` to use everything.
 
 ## Usage
@@ -219,7 +219,7 @@ pio run -e m5stack-core2 -t upload    # Core2
 pio device monitor                    # 115200 baud
 ```
 
-All environments use the [pioarduino](https://github.com/pioarduino/platform-espressif32) platform (Arduino-ESP32 3.x / ESP-IDF 5.x), not the stock `espressif32` platform. It is set in `platformio.ini`.
+All environments use the stock `espressif32` platform 8.x (Arduino-ESP32 3.x / ESP-IDF 5.x). It is set in `platformio.ini`. If a build fails with an Arduino-ESP32 2.x error, check the `PLATFORM:` line of the build log: a platform without a version is resolved to the one that is already installed, and `pio pkg update -g -p espressif32` updates it.
 
 The wave generators are tested on a PC, without hardware:
 
